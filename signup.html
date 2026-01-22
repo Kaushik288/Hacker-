@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CyberScan | Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<button class="home-btn" onclick="goBack()">Back</button>
+
+<div class="login-card">
+  <h2>Create Account</h2>
+  <p class="subtext">Register to use CyberScan</p>
+
+  <input type="text" placeholder="Full Name">
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <input type="password" placeholder="Confirm Password">
+
+  <button class="login-btn" onclick="signup()">Sign Up</button>
+
+  <div class="divider">OR</div>
+
+  <button class="social google" onclick="socialLogin('Google')">
+    Sign up with Google
+  </button>
+
+  <p class="signup">
+    Already have an account?
+    <span onclick="goLogin()">Login</span>
+  </p>
+</div>
+
+<script>
+function signup() {
+  alert("Account created successfully (demo mode)");
+  window.location.href = "login.html";
+}
+
+function socialLogin(provider) {
+  alert(provider + " signup is demo-only");
+}
+
+function goLogin() {
+  window.location.href = "login.html";
+}
+
+function goBack() {
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

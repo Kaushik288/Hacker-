@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CyberScan | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<button class="home-btn" onclick="logout()">Logout</button>
+
+<div class="login-card">
+  <h2>Dashboard</h2>
+  <p class="subtext">Choose a scan option</p>
+
+  <button class="login-btn" onclick="go('hash')">
+    Scan File Hash
+  </button>
+
+  <button class="login-btn" style="margin-top:10px;" onclick="go('url')">
+    Scan URL
+  </button>
+</div>
+
+<script>
+function go(type){
+  localStorage.setItem("type", type);
+  window.location.href = "scan.html";
+}
+
+function logout(){
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

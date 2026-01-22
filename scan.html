@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CyberScan | Scan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<button class="home-btn" onclick="goBack()">Back</button>
+
+<div class="login-card">
+  <h2 id="title">Scan</h2>
+  <p class="subtext" id="subtitle"></p>
+
+  <input id="input" />
+
+  <button class="login-btn" onclick="startScan()">
+    Scan
+  </button>
+</div>
+
+<script>
+const type = localStorage.getItem("type");
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const input = document.getElementById("input");
+
+if (type === "hash") {
+  title.textContent = "Hash Scan";
+  subtitle.textContent = "Enter SHA-256 file hash";
+  input.placeholder = "Enter SHA-256 hash";
+} else {
+  title.textContent = "URL Scan";
+  subtitle.textContent = "Enter website URL";
+  input.placeholder = "Enter URL";
+}
+
+function startScan() {
+  if (!input.value.trim()) {
+    alert("Input cannot be empty");
+    return;
+  }
+  localStorage.setItem("scanValue", input.value);
+  window.location.href = "result.html";
+}
+
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

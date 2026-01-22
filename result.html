@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CyberScan | Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<button class="home-btn" onclick="goBack()">Back</button>
+
+<div class="login-card">
+  <h2>Scan Result</h2>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div class="loader"></div>
+    <p>Scanning… Please wait</p>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="hidden">
+    <div id="status"></div>
+
+    <div class="result">
+      <p>Malicious: <span id="mal"></span></p>
+      <p>Suspicious: <span id="sus"></span></p>
+      <p>Harmless: <span id="har"></span></p>
+      <p>Undetected: <span id="und"></span></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const type = localStorage.getItem("type");
+const value = localStorage.getItem("scanValue");
+
+async function scan() {
+  try {
+    let response;
+
+    if (type === "hash") {
+      response = await fetch("http://localhost:4000/scan-hash", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hash: value })
+      });
+    } else {
+      response = await fetch("http://localhost:4000/scan-url", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: value })
+      });
+    }
+
+    const data = await response.json();
+
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    if (!data.success) {
+      document.getElementById("status").innerHTML =
+        `<p class="warn">${data.message}</p>`;
+      return;
+    }
+
+    const stats = data.stats;
+
+    document.getElementById("mal").textContent = stats.malicious || 0;
+    document.getElementById("sus").textContent = stats.suspicious || 0;
+    document.getElementById("har").textContent = stats.harmless || 0;
+    document.getElementById("und").textContent = stats.undetected || 0;
+
+    if (stats.malicious > 0) {
+      status.innerHTML = `<p class="danger">Status: Malicious</p>`;
+    } else if (stats.suspicious > 0) {
+      status.innerHTML = `<p class="warn">Status: Suspicious</p>`;
+    } else {
+      status.innerHTML = `<p class="safe">Status: Safe</p>`;
+    }
+
+  } catch (err) {
+    document.getElementById("loading").innerHTML =
+      "<p class='danger'>Backend not reachable</p>";
+  }
+}
+
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+
+scan();
+</script>
+
+
+</body>
+</html>
